@@ -6,7 +6,7 @@ import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 orig = (root / "original.html").read_text(encoding="utf-8")
 lines = orig.split("\n")
-app = (root / "src" / "personal.js").read_text(encoding="utf-8")
+app = (root / "src" / "places.js").read_text(encoding="utf-8") + "\n" + (root / "src" / "personal.js").read_text(encoding="utf-8")
 
 
 def between(start_pat, end_pat, include_end=False):
@@ -81,6 +81,24 @@ extra_css = r"""
 .resume .rn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}.resume .rmini{color:var(--accent)}.resume .rmini:empty{display:none}
 .resume .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
+.locbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.locbar .lbl{display:flex;align-items:center;gap:4px;margin:0}.locbar select{width:auto;min-width:170px;min-height:36px}
+.locbar svg,.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.today{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}.big2{font:700 2.8rem/1 var(--display);letter-spacing:.02em}
+.btn.lg{padding:14px 24px;font-size:1.05rem;min-height:50px}.btn.dis{opacity:.5;pointer-events:none}
+.days{display:flex;flex-direction:column;gap:6px}.wk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center}.wl{font-size:.68rem;color:var(--muted);letter-spacing:.06em}
+.wd{display:grid;gap:6px}
+.day{position:relative;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:700 1rem var(--display);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.day.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.day .ck{font-size:1.35rem;line-height:1;font-family:system-ui,sans-serif}
+.day.cur{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft);color:var(--accent)}
+.day.lock{opacity:.5;cursor:not-allowed}.day .lk{position:absolute;top:4px;right:4px;width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2}
+.dayok{display:flex;gap:14px;align-items:center}.bigck{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:1.8rem;flex:none}
+.pstrip{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.pstrip .ph{position:relative;flex:none}.pstrip img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.pstrip .x{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:1rem;line-height:1}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+.mday{position:relative}.mday .ck{position:absolute;top:-5px;right:-3px;font-style:normal;font-size:.65rem;width:15px;height:15px;line-height:15px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:700}
+.onb-wrap{max-width:760px;margin:0 auto}.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--accent)}
+body.onb #nav,body.onb #tabs,body.onb .topbar .menu-btn,body.onb .topbar a{visibility:hidden}body.onb #tabs{display:none}
+.lcard .tiny{display:block;margin-top:4px}
 #tabs{display:none}
 @media (max-width:900px){
   #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom,0px))}
